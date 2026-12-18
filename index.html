@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nagoya, Japan — a student website about my favorite place.">
+  <title>Nagoya, Japan | My Favorite Place</title>
+  <style>
+    :root {
+      --forest: #183f32;
+      --green: #326b4f;
+      --matcha: #a9bd7b;
+      --sage: #e5eddc;
+      --cream: #fbfaf4;
+      --ink: #26352d;
+      --muted: #68756c;
+      --white: #fff;
+      --shadow: 0 12px 32px rgba(24, 63, 50, .13);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.7;
+    }
+    .hero {
+      min-height: 590px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--white);
+      background:
+        linear-gradient(90deg, rgba(13, 43, 31, .76), rgba(13, 43, 31, .16)),
+        linear-gradient(0deg, rgba(13, 43, 31, .55), transparent 65%),
+        url("images/nagoya-castle-main.webp") center 43% / cover no-repeat;
+    }
+    .topbar {
+      width: min(1120px, 92%);
+      margin: auto;
+      padding: 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .logo {
+      color: white;
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .logo span { color: #dce9b7; }
+    .nav { display: flex; flex-wrap: wrap; gap: 7px; }
+    .nav a {
+      color: white;
+      text-decoration: none;
+      font-size: .93rem;
+      font-weight: 650;
+      padding: 8px 14px;
+      border-radius: 25px;
+      transition: .2s ease;
+    }
+    .nav a:hover, .nav a:focus {
+      color: var(--forest);
+      background: #e7efcf;
+      outline: none;
+    }
+    .hero-copy {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+      padding: 85px 0 105px;
+    }
+    .eyebrow, .kicker {
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 14px;
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 30px;
+    }
+    h1 {
+      max-width: 760px;
+      margin: 17px 0 12px;
+      font: 700 clamp(3.2rem, 8vw, 6.4rem)/1.02 Georgia, "Times New Roman", serif;
+      letter-spacing: -.045em;
+    }
+    .hero-copy p {
+      max-width: 660px;
+      margin: 0;
+      color: #f2f5e9;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+    }
+    main { overflow: hidden; }
+    .section {
+      width: min(1060px, 90%);
+      margin: 0 auto;
+      padding: 78px 0;
+      scroll-margin-top: 16px;
+    }
+    .section-heading { margin-bottom: 28px; }
+    .kicker { color: var(--green); }
+    h2 {
+      margin: 7px 0 12px;
+      color: var(--forest);
+      font: 700 clamp(2.1rem, 5vw, 3.15rem)/1.15 Georgia, "Times New Roman", serif;
+    }
+    h3 { margin: 0 0 8px; color: var(--forest); }
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr .95fr;
+      gap: 38px;
+      align-items: center;
+    }
+    .intro-grid p { margin-top: 0; }
+    .welcome {
+      margin-top: 24px;
+      padding: 23px 26px;
+      border-left: 5px solid var(--green);
+      border-radius: 0 14px 14px 0;
+      background: var(--sage);
+    }
+    .welcome strong {
+      display: block;
+      color: var(--forest);
+      font: 700 1.35rem Georgia, serif;
+    }
+    .about-band, .contact-band { background: #edf2e8; }
+    .about-band .section, .contact-band .section { padding-top: 72px; padding-bottom: 72px; }
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .story-card {
+      padding: 23px;
+      border: 1px solid #e3e9dd;
+      border-radius: 16px;
+      background: white;
+      box-shadow: 0 7px 22px rgba(24, 63, 50, .06);
+    }
+    .story-card p { margin-bottom: 0; }
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 25px;
+    }
+    .fact {
+      padding: 17px 19px;
+      border-radius: 12px;
+      background: var(--forest);
+      color: white;
+    }
+    .fact strong {
+      display: block;
+      color: #dce9b7;
+      font-size: .78rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .gallery-card {
+      margin: 0;
+      overflow: hidden;
+      border-radius: 15px;
+      background: white;
+      box-shadow: var(--shadow);
+    }
+    .gallery-card img {
+      display: block;
+      width: 100%;
+      height: 245px;
+      object-fit: cover;
+      transition: transform .4s ease, filter .4s ease;
+    }
+    .gallery-card:hover img {
+      transform: scale(1.07);
+      filter: saturate(1.12) brightness(1.05);
+    }
+    .gallery-card figcaption {
+      padding: 13px 16px 16px;
+      color: var(--forest);
+      font-weight: 700;
+    }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 30px;
+      align-items: start;
+    }
+    .contact-info, .contact-form {
+      padding: 26px;
+      border-radius: 16px;
+      background: white;
+      box-shadow: 0 7px 22px rgba(24, 63, 50, .07);
+    }
+    .contact-info a { color: var(--green); font-weight: 700; }
+    .contact-form label {
+      display: block;
+      margin: 12px 0 5px;
+      color: var(--forest);
+      font-weight: 700;
+    }
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #cbd7c8;
+      border-radius: 9px;
+      background: #fcfdf9;
+      color: var(--ink);
+      font: inherit;
+    }
+    .contact-form input:focus, .contact-form textarea:focus {
+      outline: 2px solid var(--matcha);
+      border-color: var(--green);
+    }
+    .contact-form textarea { min-height: 125px; resize: vertical; }
+    .form-buttons { display: flex; gap: 10px; margin-top: 17px; }
+    .form-buttons button {
+      padding: 11px 21px;
+      border: 0;
+      border-radius: 25px;
+      background: var(--green);
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+    .form-buttons button:hover { background: var(--forest); transform: translateY(-2px); }
+    .form-buttons .reset { background: #e6ebdf; color: var(--forest); }
+    .form-note { margin-bottom: 0; color: var(--muted); font-size: .83rem; }
+    .footer {
+      padding: 28px 5%;
+      background: var(--forest);
+      color: #eaf0e4;
+      text-align: center;
+    }
+    .footer p { margin: 4px 0; }
+    .back-top { display: inline-block; margin-top: 10px; color: #dce9b7; text-decoration: none; font-weight: 700; }
+    @media (max-width: 760px) {
+      .hero { min-height: 620px; }
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .intro-grid, .contact-layout { grid-template-columns: 1fr; }
+      .story-grid, .gallery-grid, .facts { grid-template-columns: repeat(2, 1fr); }
+      .hero-copy { padding: 65px 0 85px; }
+    }
+    @media (max-width: 500px) {
+      .story-grid, .gallery-grid, .facts { grid-template-columns: 1fr; }
+      .gallery-card img { height: 235px; }
+      .section { padding: 60px 0; }
+      .nav { gap: 2px; }
+      .nav a { padding: 7px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero" id="home">
+    <div class="topbar">
+      <a class="logo" href="#home">旅 <span>·</span> Nagoya</a>
+      <div class="nav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="hero-copy">
+      <span class="eyebrow">My Favorite Place · Japan</span>
+      <h1>Nagoya,<br>Japan</h1>
+      <p>“Come to Nagoya and discover a city where timeless traditions, welcoming streets, and unforgettable flavors make every visit special.”</p>
+    </div>
+  </div>
+
+  <main>
+    <div class="section" id="home-intro">
+      <div class="section-heading">
+        <span class="kicker">Welcome to the heart of Japan</span>
+        <h2>A city of history, flavor & discovery</h2>
+      </div>
+      <div class="intro-grid">
+        <div>
+          <p>Nagoya developed as the castle town of the Owari, one of the three main branches of the ruling Tokugawa family during the Edo Period (1603–1868). Much of the city, including most of its historic buildings, were destroyed in the air raids of 1945. The Toyota Motor Corporation maintains its headquarters just outside of Nagoya.</p>
+          <div class="welcome">
+            <strong>Welcome to Nagoya! 🏯✨</strong>
+            名古屋へようこそ！(Nagoya e yōkoso!)<br>
+            Get ready for Nagoya Castle, late-night izakayas, and way too much miso katsu and hitsumabushi!
+          </div>
+        </div>
+        <div>
+          <p><strong>My featured place:</strong> Nagoya Castle, one of the city's best-known historic landmarks, surrounded by beautiful seasonal scenery.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-band" id="about">
+      <div class="section">
+        <div class="section-heading">
+          <span class="kicker">Get to know the city</span>
+          <h2>About Nagoya</h2>
+        </div>
+        <p>Nagoya lies right in the center of Japan and offers spectacular access to the main tourism hubs around the country for guests in Japan and from overseas. The city is home to a variety of famous historic, gourmet, and photogenic spots as well as hands-on experiences allowing you to discover Nagoya’s tradition and manufacturing prowess.</p>
+        <div class="story-grid">
+          <div class="story-card">
+            <h3>Easygoing City Life</h3>
+            <p>What I love most about Nagoya is how easy it feels compared to Japan's busiest megacities. Even though it's a major hub, getting around is straightforward, the streets don't feel as overwhelmingly packed, and sitting right along the Shinkansen line makes it a great launchpad for the rest of central Japan.</p>
+          </div>
+          <div class="story-card">
+            <h3>A Taste of Nagoya</h3>
+            <p>The food scene—Nagoya meshi—is another huge reason it sticks with me. From rich red-miso classics like miso katsu and miso nikomi udon to hitsumabushi, tebasaki wings, and cozy morning café sets, the flavors have a bold personality you don't get everywhere else.</p>
+          </div>
+          <div class="story-card">
+            <h3>Tradition Meets Innovation</h3>
+            <p>I also appreciate the mix of old-school roots and everyday innovation. You can spend a morning around Nagoya Castle or Atsuta Shrine soaking up samurai and Tokugawa history, then pivot to shopping in Osu or Sakae and checking out museums tied to rail, crafts, and engineering.</p>
+          </div>
+        </div>
+        <div class="facts">
+          <div class="fact"><strong>Location</strong>Nagoya, Aichi Prefecture, Japan</div>
+          <div class="fact"><strong>History</strong>Capital of Aichi Prefecture, central Honshu, Japan, located at the head of Ise Bay.</div>
+          <div class="fact"><strong>Why I Like It</strong>The beautiful places, city atmosphere, and delicious foods.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="gallery">
+      <div class="section-heading">
+        <span class="kicker">Little moments in the city</span>
+        <h2>Nagoya Photo Gallery</h2>
+        <p>Explore the city through these photographs. The castle is featured in the home-page header; the other six photos are displayed here.</p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-card">
+          <img src="images/nagoya-city-plaza.webp" alt="Nagoya city plaza and modern tower area">
+          <figcaption>Nagoya City Plaza</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="images/sakae-nightlife.webp" alt="Colorful illuminated buildings in a busy Japanese shopping district">
+          <figcaption>Sakae Night Lights</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="images/nagoya-night-street.webp" alt="A city street with warm lanterns and nighttime lights">
+          <figcaption>Evening in the City</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="images/traditional-soba-shop.webp" alt="Traditional Japanese soba restaurant entrance">
+          <figcaption>Traditional Soba Shop</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="images/traditional-japanese-house.webp" alt="Traditional Japanese wooden house surrounded by greenery">
+          <figcaption>Traditional Japanese Architecture</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="images/nagoya-tv-tower.webp" alt="Nagoya TV Tower rising above the city">
+          <figcaption>Nagoya TV Tower</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="contact-band" id="contact">
+      <div class="section">
+        <div class="section-heading">
+          <span class="kicker">Plan a visit</span>
+          <h2>Contact & Visitor Information</h2>
+        </div>
+        <div class="contact-layout">
+          <div class="contact-info">
+            <h3>Nagoya City Tourist Information Center</h3>
+            <p><strong>Locations:</strong><br>Kanayama · Oasis 21 · Nagoya Station</p>
+            <p><strong>Telephone:</strong><br><a href="tel:+81523230161">+81 52 323 0161</a></p>
+            <p>For visitor guidance and local recommendations, contact the Nagoya City Tourist Information Center.</p>
+            <hr style="border:0;border-top:1px solid #e4e9dd;margin:22px 0;">
+            <p><strong>Student Name:</strong> Ashley Hilaga<br>
+            <strong>Course & Section:</strong> 1CS-B</p>
+          </div>
+          <form class="contact-form" action="mailto:ahilaga2@gmail.com" method="post" enctype="text/plain">
+            <h3>Send a Message</h3>
+            <label for="name">Name</label>
+            <input id="name" name="Name" type="text" value="Ashley Hilaga" required>
+            <label for="email">Email</label>
+            <input id="email" name="Email" type="email" value="ahilaga2@gmail.com" required>
+            <label for="message">Message</label>
+            <textarea id="message" name="Message" placeholder="Write your message here..." required></textarea>
+            <div class="form-buttons">
+              <button type="submit">Submit</button>
+              <button class="reset" type="reset">Reset</button>
+            </div>
+            <p class="form-note">This HTML-only form uses your device's default email app to prepare a message. It does not save messages to a website server.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="footer">
+    <p><strong>Ashley Hilaga</strong> · 1CS-B</p>
+    <p>© 2026 Nagoya, Japan | My Favorite Place</p>
+    <a class="back-top" href="#home">Back to top ↑</a>
+  </div>
+</body>
+</html>
